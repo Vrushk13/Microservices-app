@@ -1,7 +1,9 @@
 const express = require("express");
+const cors = require("cors");   // ✅ added
 const mongoose = require("mongoose");
 require("dotenv").config();
 const app = express();
+app.use(cors());                // ✅ added
 app.use(express.json());
 
 // ✅ Proper DB connection with logs

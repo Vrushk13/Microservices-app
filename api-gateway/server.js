@@ -1,17 +1,21 @@
 const express = require("express");
+const cors = require("cors");  // ✅ ADD THIS
 const { createProxyMiddleware } = require("http-proxy-middleware");
 
 const app = express();
 
 console.log("Starting API Gateway...");
 
-// ✅ Product Service (NO rewrite)
+// ✅ ENABLE CORS
+app.use(cors());
+
+// ✅ Product Service
 app.use("/products", createProxyMiddleware({
- target: "http://product-service:5002", 
+  target: "http://product-service:5002",
   changeOrigin: true
 }));
 
-// ✅ User Service (NO rewrite)
+// ✅ User Service
 app.use("/users", createProxyMiddleware({
   target: "http://user-service:5001",
   changeOrigin: true
