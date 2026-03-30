@@ -31,3 +31,10 @@ node_modules/
 
 # Logs
 *.log
+# Ansible secrets
+ansible/*.pem
+ansible/*.key
+
+# IDE/editor configs
+.vscode/
+.idea/
