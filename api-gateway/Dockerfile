@@ -1,11 +1,17 @@
-FROM node:18
+# Use Node base image
+FROM node:20
 
 WORKDIR /app
 
+# Backend dependencies
 COPY package*.json ./
 RUN npm install
 
-COPY . .
+# Backend code
+COPY server.js ./
+
+# Copy pre-built frontend from project root
+COPY frontend/build ./frontend/build
 
 EXPOSE 5000
 

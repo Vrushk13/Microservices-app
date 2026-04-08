@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: product-service
-          image: 621703783626.dkr.ecr.ap-south-1.amazonaws.com/product-service:latest
+          image: 512190912096.dkr.ecr.eu-north-1.amazonaws.com/product-service:latest
           ports:
             - containerPort: 5002
           env:
@@ -51,7 +51,7 @@ spec:
     spec:
       containers:
         - name: user-service
-          image: 621703783626.dkr.ecr.ap-south-1.amazonaws.com/user-service:latest
+          image: 512190912096.dkr.ecr.eu-north-1.amazonaws.com/user-service:latest
           ports:
             - containerPort: 5001
           env:
@@ -75,7 +75,7 @@ spec:
     spec:
       containers:
         - name: api-gateway
-          image: 621703783626.dkr.ecr.ap-south-1.amazonaws.com/api-gateway:latest
+          image: 512190912096.dkr.ecr.eu-north-1.amazonaws.com/api-gateway
           ports:
             - containerPort: 5000
 

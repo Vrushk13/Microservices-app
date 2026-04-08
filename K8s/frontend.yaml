@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: 621703783626.dkr.ecr.ap-south-1.amazonaws.com/frontend:latest
+          image: 512190912096.dkr.ecr.eu-north-1.amazonaws.com/frontend:latest
           ports:
             - containerPort: 80
 
@@ -24,7 +24,7 @@ kind: Service
 metadata:
   name: frontend
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: frontend
   ports:

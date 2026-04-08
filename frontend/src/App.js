@@ -5,52 +5,59 @@ function App() {
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
 
-  const API = "http://a74e7b9cc11a842219893d4582ccf686-721293256.ap-south-1.elb.amazonaws.com/products";
+  const API = "/products";
 
-  // ✅ Fetch products
-  useEffect(() => {
+  // Fetch products
+  const fetchProducts = () => {
     fetch(API)
       .then(res => res.json())
-      .then(data => {
-        console.log("DATA:", data);   // 👈 IMPORTANT
-        setProducts(data);
-      })
-      .catch(err => console.log("ERROR:", err));
+      .then(data => setProducts(data))
+      .catch(err => console.log(err));
+  };
+
+  useEffect(() => {
+    fetchProducts();
   }, []);
 
-  // ✅ Add product
-  const addProduct = async () => {
-    await fetch(API, {
+  // Add product
+  const addProduct = () => {
+    fetch(API, {
       method: "POST",
       headers: {
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
       },
-      body: JSON.stringify({ name, price })
-    });
-
-    window.location.reload();
+      body: JSON.stringify({ name, price }),
+    })
+      .then(res => res.json())
+      .then(() => {
+        setName("");
+        setPrice("");
+        fetchProducts(); // refresh list
+      });
   };
 
   return (
-    <div>
-      <h1>🛒 Product App</h1>
+    <div style={{ padding: "20px" }}>
+      <h1>Products</h1>
 
+      {/* ✅ Add Product Form */}
+      <h2>Add Product</h2>
       <input
-        placeholder="Product Name"
-        onChange={e => setName(e.target.value)}
+        placeholder="Name"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
       />
-
       <input
         placeholder="Price"
-        onChange={e => setPrice(e.target.value)}
+        value={price}
+        onChange={(e) => setPrice(e.target.value)}
       />
+      <button onClick={addProduct}>Add</button>
 
-      <button onClick={addProduct}>Add Product</button>
-
-      <h2>Products List</h2>
-
-      {products.map((p, i) => (
-        <div key={i}>
+      {/* ✅ Product List */}
+      <h2>Product List</h2>
+      {products.map((p) => (
+        <div key={p._id}>
           {p.name} - ₹{p.price}
         </div>
       ))}
